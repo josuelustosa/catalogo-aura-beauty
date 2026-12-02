@@ -1,9 +1,12 @@
+import { inject } from "@vercel/analytics";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
 
 import { router } from "./router";
 import "./index.css";
+
+inject();
 
 const container = document.getElementById("root")!;
 const app = (

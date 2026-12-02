@@ -9,7 +9,7 @@ export const IMAGE_FORMATS: readonly ImageFormat[] = ["avif", "webp"];
  * O preload do LCP usa o mesmo valor, senão o navegador baixa a foto duas vezes.
  */
 export const IMAGE_SIZES =
-  "(min-width: 1024px) 292px, (min-width: 768px) 45vw, 92vw";
+  "(min-width: 1024px) 292px, (min-width: 768px) 30vw, 45vw";
 
 /** Única fonte do esquema de nomes: o build grava e o `<Picture>` lê. */
 export function imageFileName(

@@ -35,30 +35,30 @@ function ProductCard({
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <p className="truncate text-xs uppercase tracking-wide text-text-secondary">
+      <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
+        <p className="truncate text-[11px] uppercase tracking-wide text-text-secondary sm:text-xs">
           {product.brand}
         </p>
-        <Heading className="line-clamp-2 h-14 text-lg font-bold text-text">
+        <Heading className="line-clamp-2 h-10 text-sm leading-5 font-bold text-text sm:h-12 sm:text-base sm:leading-6 lg:h-14 lg:text-lg lg:leading-7">
           {product.title}
         </Heading>
 
         <div className="mt-auto pt-2">
           {/* A linha existe mesmo sem promoção: os preços ficam alinhados na grade. */}
-          <p className="h-4 text-xs text-text-secondary line-through">
+          <p className="h-4 text-[11px] text-text-secondary line-through sm:text-xs">
             {hasPromo ? formatPrice(product.price) : null}
           </p>
 
-          <p className="text-base font-semibold text-text-brand">
+          <p className="text-[15px] font-semibold text-text-brand sm:text-base">
             {formatPrice(displayPrice)}
           </p>
         </div>
 
         <a
-          href={buildWhatsAppLink(product.title)}
+          href={buildWhatsAppLink(product)}
           target="_blank"
           rel="noreferrer"
-          className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-text-inverse transition-all hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="mt-2.5 flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-2 text-xs font-medium text-text-inverse transition-all hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:mt-3 sm:gap-2 sm:px-4 sm:text-sm"
         >
           <WhatsAppIcon />
           Comprar agora

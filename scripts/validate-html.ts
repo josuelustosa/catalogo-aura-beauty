@@ -97,7 +97,13 @@ export function checkPage(check: PageCheck): CheckResult {
     errors.push(`<h1> "${heading}", esperado "${expectation.heading}"`);
   }
 
-  if (fragment.includes("wa.me/?text=")) {
+  // O React escapa o "&" do href como "&amp;": aceita as duas formas.
+  const hasLink = (number: string, text = "") =>
+    ["&amp;", "&"].some((amp) =>
+      fragment.includes(`/send?phone=${number}${amp}text=${text}`),
+    );
+
+  if (hasLink("")) {
     const message =
       "link do WhatsApp sem número (VITE_WHATSAPP_NUMBER vazia no build)";
     (check.production ? errors : warnings).push(message);
@@ -105,12 +111,10 @@ export function checkPage(check: PageCheck): CheckResult {
     expectation.hasProducts &&
     // O botão flutuante e os banners têm link genérico em toda página: só a
     // mensagem de produto prova que o "Comprar agora" está no HTML.
-    !fragment.includes(
-      `wa.me/${whatsappNumber}?text=${encodeURIComponent(check.productMessagePrefix)}`,
-    )
+    !hasLink(whatsappNumber, encodeURIComponent(check.productMessagePrefix))
   ) {
     errors.push(
-      `produtos sem o link "Comprar agora" (wa.me/${whatsappNumber})`,
+      `produtos sem o link "Comprar agora" (phone=${whatsappNumber})`,
     );
   }
 

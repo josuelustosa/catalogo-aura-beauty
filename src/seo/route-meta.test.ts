@@ -79,7 +79,7 @@ describe("renderHead", () => {
     });
 
     expect(head).toContain(
-      '<link rel="preload" as="image" type="image/avif" imagesrcset="/img/bot-001-320.0123abcd.avif 320w, /img/bot-001-480.0123abcd.avif 480w" imagesizes="(min-width: 1024px) 292px, (min-width: 768px) 45vw, 92vw" fetchpriority="high" />',
+      `<link rel="preload" as="image" type="image/avif" imagesrcset="/img/bot-001-320.0123abcd.avif 320w, /img/bot-001-480.0123abcd.avif 480w" imagesizes="${IMAGE_SIZES}" fetchpriority="high" />`,
     );
   });
 
