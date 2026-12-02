@@ -8,8 +8,8 @@ const page = (pathname: string, root: string) =>
   `<!doctype html><html lang="pt-br" data-prerender-path="${pathname}"><head><title>T</title></head><body><div id="root">${root}</div></body></html>`;
 
 const PREFIX = "Olá! Tenho interesse neste produto do catálogo: ";
-const productLink = `https://wa.me/5592999999999?text=${encodeURIComponent(`${PREFIX}Kit`)}`;
-const genericLink = `https://wa.me/5592999999999?text=${encodeURIComponent("Olá! Vim pelo catálogo")}`;
+const productLink = `https://api.whatsapp.com/send?phone=5592999999999&amp;text=${encodeURIComponent(`${PREFIX}Kit`)}`;
+const genericLink = `https://api.whatsapp.com/send?phone=5592999999999&amp;text=${encodeURIComponent("Olá! Vim pelo catálogo")}`;
 
 const catalogBody = `<h1>Natura &amp; Avon</h1><article><img src="/img/nat-001-320.abcd1234.webp"/><a href="${productLink}">Comprar</a></article><a aria-label="Falar com a Aura Beauty no WhatsApp" href="${genericLink}"></a>`;
 
@@ -59,7 +59,7 @@ describe("checkPage", () => {
         "fallback de Suspense no HTML (<!--$!-->)",
         "fallback de Suspense no HTML (Carregando)",
         "0 <h1>, esperado 1",
-        'produtos sem o link "Comprar agora" (wa.me/5592999999999)',
+        'produtos sem o link "Comprar agora" (phone=5592999999999)',
         "catálogo com foto no manifesto, mas nenhuma /img/ no HTML",
       ]),
     );
@@ -103,7 +103,7 @@ describe("checkPage", () => {
       checkPage(
         check({ fragment: body, page: page("/catalogo/natura-e-avon", body) }),
       ).errors,
-    ).toContain('produtos sem o link "Comprar agora" (wa.me/5592999999999)');
+    ).toContain('produtos sem o link "Comprar agora" (phone=5592999999999)');
   });
 
   it("sem numero: falha em producao e so avisa fora dela", () => {

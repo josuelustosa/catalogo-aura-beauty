@@ -55,7 +55,7 @@ function ProductCard({
         </div>
 
         <a
-          href={buildWhatsAppLink(product.title)}
+          href={buildWhatsAppLink(product)}
           target="_blank"
           rel="noreferrer"
           className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-text-inverse transition-all hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
