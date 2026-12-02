@@ -220,9 +220,7 @@ forma de objeto apagaria `utm_*`), e sai cedo quando a URL já tem o termo. Como
 o HTML pré-renderizado não tem query, a guarda do `main.tsx` não hidrata URLs
 com `q` (ver Pré-renderização).
 
-O corte de duas colunas do grid é `md` (768px), não `sm` (640px): em portrait de
-tablet o card ainda respira, e a 640px dois cards deixariam título e preço
-apertados.
+A grade de produtos usa 2 colunas no celular, 3 em `md` (768px) e 4 em `lg` (1024px), com `ProductCard` responsivo para manter leitura e área de toque em telas estreitas.
 
 ### Imagens
 
@@ -327,9 +325,10 @@ explícita, isso apagaria os literais.
 
 ## Integração com WhatsApp
 
-`utils/whatsapp.ts` monta `https://wa.me/<numero>?text=<mensagem>` com o título
-do produto na mensagem; sem título (botão flutuante, hero e banner), a mensagem
-é genérica. O número vem de `VITE_WHATSAPP_NUMBER`, em formato
+`utils/whatsapp.ts` monta `https://api.whatsapp.com/send?phone=<numero>&text=<mensagem>`
+(não `wa.me`: o redirecionamento dele troca os emojis por "�") com título,
+marca e preço do produto na mensagem (o promocional, se houver, senão o cheio);
+sem produto (botão flutuante, hero e banner), a mensagem é genérica. O número vem de `VITE_WHATSAPP_NUMBER`, em formato
 internacional só com dígitos (`5511999999999`).
 
 Sem a variável, o link ainda abre o WhatsApp com a mensagem pronta, deixando o
@@ -412,7 +411,7 @@ Implementado e verificado (`npm run build` passa, com a validação do HTML):
 
 - rota dinâmica `/catalogo/:slug` cobrindo os 5 catálogos;
 - rota `/catalogo` sem slug com seletor de catálogos, em vez da rota `*`;
-- listagem em grid responsivo (1 coluna, 2 em `md`, 4 em `lg`);
+- listagem em grid responsivo (2 colunas no celular, 3 em `md`, 4 em `lg`);
 - card com marca, título, preço com/sem promoção e CTA de WhatsApp;
 - foto do produto em `<picture>` AVIF/WebP responsivo, com placeholder quando
   não há foto (CLS medido: 0);
